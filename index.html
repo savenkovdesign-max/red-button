@@ -49,18 +49,25 @@ body {
 }
 /* Чёрное основание, в которое утоплена кнопка */
 .base {
-  width: min(76vw, 46vh, 340px);
-  aspect-ratio: 1;
-  padding: 7%;
+  /* Размеры заданы явно: через aspect-ratio Safari на iPhone вытягивал круг */
+  --size: min(76vw, 46vh, 340px);
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  padding: calc(var(--size) * .07);
   border-radius: 50%;
   background: var(--base);
   box-shadow: 0 14px 28px rgb(0 0 0 / .3);
 }
 #button {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: calc(var(--size) * .86);
+  height: calc(var(--size) * .86);
+  margin: 0;
+  padding: 0;
   border: 0;
+  -webkit-appearance: none;
+  appearance: none;
   border-radius: 50%;
   background: radial-gradient(circle at 38% 28%, #ff6a5c, #e3170a 45%, #c10f05);
   box-shadow: 0 14px 0 #860a03;
