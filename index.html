@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Красная кнопка</title>
+<meta name="claude:search" content="Простое приложение с одной большой красной кнопкой. Человек нажимает на кнопку, она продавливается, а счётчик над ней показывает число нажатий. Кликер, счётчик нажатий.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Большая красная кнопка и счётчик нажатий.">
+<meta name="theme-color" content="#f4c430" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b2410" media="(prefers-color-scheme: dark)">
+<!-- Запуск с экрана «Домой»: иконка, название и режим без панелей браузера -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Кнопка">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4c430, #2b2410);
+  --ink: light-dark(#1c1a12, #fbe9ae);
+  --base: light-dark(#2a2a2c, #0f0f10);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.4 system-ui, sans-serif;
+  text-align: center;
+}
+#count {
+  display: block;
+  font-size: 88px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* Чёрное основание, в которое утоплена кнопка */
+.base {
+  width: min(76vw, 46vh, 340px);
+  aspect-ratio: 1;
+  padding: 7%;
+  border-radius: 50%;
+  background: var(--base);
+  box-shadow: 0 14px 28px rgb(0 0 0 / .3);
+}
+#button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 28%, #ff6a5c, #e3170a 45%, #c10f05);
+  box-shadow: 0 14px 0 #860a03;
+  color: #fff;
+  font: 700 28px/1 system-ui, sans-serif;
+  cursor: pointer;
+  transform: translateY(-14px);
+  transition: transform .08s, box-shadow .08s;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#button:active {
+  transform: translateY(0);
+  box-shadow: 0 0 0 #860a03;
+}
+#button:focus-visible { outline: 4px solid #fff; outline-offset: -12px; }
+@media (prefers-reduced-motion: reduce) { #button { transition: none; } }
+</style>
+</head>
+<body>
+<div aria-live="polite">Нажатий <span id="count">0</span></div>
+<div class="base"><button id="button" type="button">Нажми</button></div>
+<script>
+{
+  const button = document.getElementById('button');
+  const count = document.getElementById('count');
+  let presses = 0;
+
+  button.addEventListener('click', () => {
+    presses += 1;
+    count.textContent = presses;
+    navigator.vibrate?.(30); // короткая вибрация, если телефон её поддерживает
+  });
+}
+</script>
+</body>
+</html>
